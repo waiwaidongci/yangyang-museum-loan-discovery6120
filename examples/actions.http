@@ -1,0 +1,18 @@
+@base = http://127.0.0.1:19419
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+POST {{base}}/v1/actions/register_museum
+Content-Type: application/json
+
+{
+  "museum_code": "RIVER",
+  "name": "River local museum",
+  "region": "WEST"
+}

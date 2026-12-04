@@ -1,0 +1,430 @@
+[
+  {
+    "action": "register_museum",
+    "data": {
+      "museum_code": "RIVER",
+      "name": "River local museum",
+      "region": "WEST"
+    },
+    "expect": {
+      "museum_code": "RIVER"
+    }
+  },
+  {
+    "action": "register_museum",
+    "data": {
+      "museum_code": "TOWN",
+      "name": "Town local museum",
+      "region": "NORTH"
+    },
+    "expect": {
+      "museum_code": "TOWN"
+    }
+  },
+  {
+    "action": "catalog_exhibit",
+    "data": {
+      "object_code": "E-01",
+      "museum_code": "RIVER",
+      "expected_edition": 0,
+      "title": "Mill shuttle and spool",
+      "description": "Hand-carved loom shuttle from the river mill.",
+      "kind": "tool",
+      "themes": [
+        "Weaving",
+        "Local Industry"
+      ],
+      "state": "circulating"
+    },
+    "expect": {
+      "edition": 1
+    }
+  },
+  {
+    "action": "catalog_exhibit",
+    "data": {
+      "object_code": "E-02",
+      "museum_code": "TOWN",
+      "expected_edition": 0,
+      "title": "Mill rooftops",
+      "description": "Industry photograph",
+      "kind": "photograph",
+      "themes": [
+        "Weaving",
+        "Local Industry"
+      ],
+      "state": "circulating"
+    },
+    "expect": {
+      "edition": 1
+    }
+  },
+  {
+    "action": "set_loan_calendar",
+    "data": {
+      "object_code": "E-01",
+      "expected_revision": 0,
+      "available_from": "2030-05-01",
+      "available_until": "2030-09-30",
+      "maximum_days": 21,
+      "lead_days": 4,
+      "prep_days": 1,
+      "return_days": 2
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "set_loan_calendar",
+    "data": {
+      "object_code": "E-02",
+      "expected_revision": 0,
+      "available_from": "2030-05-01",
+      "available_until": "2030-09-30",
+      "maximum_days": 21,
+      "lead_days": 4,
+      "prep_days": 1,
+      "return_days": 2
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "record_packing_review",
+    "data": {
+      "object_code": "E-01",
+      "expected_revision": 0,
+      "inspected_on": "2030-01-10",
+      "review_before": "2030-12-31",
+      "min_clearance_mm": 550,
+      "max_distance_km": 100,
+      "carrier": "fine_art",
+      "stabilized": true,
+      "courier": false,
+      "signed_reference": "PACK-2030-011"
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "discover_exhibits",
+    "data": {
+      "starts_on": "2030-06-10",
+      "ends_before": "2030-06-13",
+      "route": {
+        "clearance_mm": 800,
+        "distance_km": 30,
+        "carrier": "fine_art",
+        "stabilized": true,
+        "courier": true
+      },
+      "query": "mill",
+      "include_review": true
+    },
+    "expect": {
+      "object_codes": [
+        "E-01",
+        "E-02"
+      ],
+      "decision_counts": {
+        "eligible": 1,
+        "review": 1,
+        "blocked": 0
+      }
+    }
+  },
+  {
+    "action": "explain_search_gaps",
+    "data": {
+      "starts_on": "2030-06-10",
+      "ends_before": "2030-06-13",
+      "route": {
+        "clearance_mm": 800,
+        "distance_km": 30,
+        "carrier": "fine_art",
+        "stabilized": true,
+        "courier": true
+      },
+      "query": "mill"
+    },
+    "expect": {
+      "reason_counts": {
+        "packing_assessment_missing": 1
+      }
+    }
+  },
+  {
+    "action": "quote_loan",
+    "data": {
+      "object_code": "E-01",
+      "route": {
+        "clearance_mm": 800,
+        "distance_km": 30,
+        "carrier": "fine_art",
+        "stabilized": true,
+        "courier": true
+      },
+      "starts_on": "2030-06-10",
+      "ends_before": "2030-06-13"
+    },
+    "expect": {
+      "decision": "eligible"
+    }
+  },
+  {
+    "action": "compare_routes",
+    "data": {
+      "object_code": "E-01",
+      "starts_on": "2030-06-10",
+      "ends_before": "2030-06-13",
+      "routes": [
+        {
+          "clearance_mm": 800,
+          "distance_km": 30,
+          "carrier": "fine_art",
+          "stabilized": true,
+          "courier": true
+        },
+        {
+          "clearance_mm": 300,
+          "distance_km": 30,
+          "carrier": "fine_art",
+          "stabilized": true,
+          "courier": true
+        }
+      ]
+    },
+    "expect": {
+      "clear_positions": [
+        1
+      ]
+    }
+  },
+  {
+    "action": "place_hold",
+    "data": {
+      "object_code": "E-01",
+      "route": {
+        "clearance_mm": 800,
+        "distance_km": 30,
+        "carrier": "fine_art",
+        "stabilized": true,
+        "courier": true
+      },
+      "starts_on": "2030-06-10",
+      "ends_before": "2030-06-13",
+      "hold_code": "H-01",
+      "borrower_code": "TOWN"
+    },
+    "expect": {
+      "status": "held",
+      "travel_start": "2030-06-09",
+      "travel_end": "2030-06-15"
+    }
+  },
+  {
+    "action": "place_hold",
+    "data": {
+      "object_code": "E-01",
+      "route": {
+        "clearance_mm": 800,
+        "distance_km": 30,
+        "carrier": "fine_art",
+        "stabilized": true,
+        "courier": true
+      },
+      "starts_on": "2030-06-10",
+      "ends_before": "2030-06-13",
+      "hold_code": "H-02",
+      "borrower_code": "TOWN"
+    },
+    "expect": {},
+    "error": 422
+  },
+  {
+    "action": "confirm_hold",
+    "data": {
+      "hold_code": "H-01",
+      "expected_revision": 1
+    },
+    "expect": {
+      "status": "confirmed",
+      "revision": 2
+    }
+  },
+  {
+    "action": "discover_exhibits",
+    "data": {
+      "starts_on": "2030-06-10",
+      "ends_before": "2030-06-13",
+      "route": {
+        "clearance_mm": 800,
+        "distance_km": 30,
+        "carrier": "fine_art",
+        "stabilized": true,
+        "courier": true
+      },
+      "query": "mill"
+    },
+    "expect": {
+      "object_codes": [],
+      "decision_counts": {
+        "eligible": 0,
+        "review": 1,
+        "blocked": 1
+      }
+    }
+  },
+  {
+    "action": "release_hold",
+    "data": {
+      "hold_code": "H-01",
+      "expected_revision": 2
+    },
+    "expect": {
+      "status": "released",
+      "revision": 3
+    }
+  },
+  {
+    "action": "discover_exhibits",
+    "data": {
+      "starts_on": "2030-06-10",
+      "ends_before": "2030-06-13",
+      "route": {
+        "clearance_mm": 800,
+        "distance_km": 30,
+        "carrier": "fine_art",
+        "stabilized": true,
+        "courier": true
+      },
+      "query": "mill"
+    },
+    "expect": {
+      "object_codes": [
+        "E-01"
+      ]
+    }
+  },
+  {
+    "action": "record_packing_review",
+    "data": {
+      "object_code": "E-01",
+      "expected_revision": 1,
+      "inspected_on": "2030-04-03",
+      "review_before": "2030-12-31",
+      "min_clearance_mm": 900,
+      "max_distance_km": 100,
+      "carrier": "fine_art",
+      "stabilized": true,
+      "courier": false,
+      "signed_reference": "PACK-2030-011"
+    },
+    "expect": {
+      "revision": 2
+    }
+  },
+  {
+    "action": "quote_loan",
+    "data": {
+      "object_code": "E-01",
+      "route": {
+        "clearance_mm": 800,
+        "distance_km": 30,
+        "carrier": "fine_art",
+        "stabilized": true,
+        "courier": true
+      },
+      "starts_on": "2030-06-10",
+      "ends_before": "2030-06-13"
+    },
+    "expect": {
+      "decision": "blocked",
+      "reasons": [
+        "opening_too_narrow"
+      ]
+    }
+  },
+  {
+    "action": "record_packing_review",
+    "data": {
+      "object_code": "E-02",
+      "expected_revision": 0,
+      "inspected_on": "2030-01-10",
+      "review_before": "2030-06-14",
+      "min_clearance_mm": 550,
+      "max_distance_km": 100,
+      "carrier": "fine_art",
+      "stabilized": true,
+      "courier": false,
+      "signed_reference": "PACK-2030-011"
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "quote_loan",
+    "data": {
+      "object_code": "E-02",
+      "route": {
+        "clearance_mm": 800,
+        "distance_km": 30,
+        "carrier": "fine_art",
+        "stabilized": true,
+        "courier": true
+      },
+      "starts_on": "2030-06-10",
+      "ends_before": "2030-06-13"
+    },
+    "expect": {
+      "decision": "review",
+      "reasons": [
+        "packing_assessment_expires_during_loan"
+      ]
+    }
+  },
+  {
+    "action": "record_packing_review",
+    "data": {
+      "object_code": "E-02",
+      "expected_revision": 1,
+      "inspected_on": "2030-04-04",
+      "review_before": "2030-12-31",
+      "min_clearance_mm": 550,
+      "max_distance_km": 100,
+      "carrier": "fine_art",
+      "stabilized": true,
+      "courier": false,
+      "signed_reference": "PACK-2030-011"
+    },
+    "expect": {
+      "revision": 2
+    }
+  },
+  {
+    "action": "discover_exhibits",
+    "data": {
+      "starts_on": "2030-06-10",
+      "ends_before": "2030-06-13",
+      "route": {
+        "clearance_mm": 800,
+        "distance_km": 30,
+        "carrier": "fine_art",
+        "stabilized": true,
+        "courier": true
+      },
+      "query": "mill",
+      "kind": "photograph",
+      "region": "NORTH"
+    },
+    "expect": {
+      "object_codes": [
+        "E-02"
+      ]
+    }
+  }
+]

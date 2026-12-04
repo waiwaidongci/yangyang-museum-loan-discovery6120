@@ -1,0 +1,5 @@
+[project]
+name = "yangyang-museum-loan-discovery"
+version = "1.0.0"
+requires-python = "==3.11.2"
+dependencies = []
