@@ -1,5 +1,5 @@
 """Apply catalog, packing assurance, and transactional exhibition loan actions."""
-from . import calendar, collection, eligibility, retrieval, transport
+from . import calendar, collection, eligibility, joint, retrieval, transport
 
 DATES = ("starts_on", "ends_before")
 SEARCH = ("route", "query", "operator", "museum_code", "kind", "region", "theme")
@@ -9,6 +9,7 @@ def configure(db):
     collection.configure(db)
     calendar.configure(db)
     transport.configure(db)
+    joint.configure(db)
 
 
 def _input(data, required, optional=()):
@@ -131,8 +132,32 @@ def read_hold(db, data):
     return calendar.load(db, data["hold_code"], calendar.now())
 
 
+def open_joint_exhibition(db, data):
+    _input(data, ("show_code", "borrower_code", "keywords", "total_cap", "museum_cap", "route", *DATES))
+    return joint.open_exhibition(db, data)
+
+
+def recommend_joint_batch(db, data):
+    _input(data, ("show_code",))
+    return joint.recommend_batch(db, data, calendar.now())
+
+
+def confirm_joint_batch(db, data):
+    _input(data, ("show_code", "items"))
+    return joint.confirm_batch(db, data, calendar.now())
+
+
+def read_joint_exhibition(db, data):
+    _input(data, ("show_code",))
+    return joint.read_exhibition(db, data)
+
+
 ACTIONS = {action.__name__: action for action in (
     register_museum, catalog_exhibit, exhibit_history, set_loan_calendar, record_packing_review,
     packing_history, quote_loan, compare_quotes, compare_routes, recheck_quote, alternative_dates,
     discover_exhibits, explain_search_gaps, lender_facets, feature_coverage, place_hold, confirm_hold, release_hold, read_hold,
+    open_joint_exhibition, recommend_joint_batch, confirm_joint_batch, read_joint_exhibition,
 )}
+
+# Confirmed batches may be replayed by request identifier; reads always recheck current state.
+REPLAY_ACTIONS = ("confirm_joint_batch",)

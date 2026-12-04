@@ -68,6 +68,11 @@ def _matching(records, keywords, mode):
         yield record, round(score, 8), present
 
 
+def match_any(records, keywords):
+    """Score records against keyword terms, keeping any record that hits at least one."""
+    return list(_matching(records, keywords, "any"))
+
+
 def _ranking(record, order):
     review = 0 if record["decision"] == "eligible" else 1
     if order == "departure":
